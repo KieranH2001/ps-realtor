@@ -125,6 +125,8 @@ end)
 if Config.UseCommand then
 	RegisterCommand("housing", function()
 		local PlayerData = QBCore.Functions.GetPlayerData()
+		-- Project City: realtor menu is job-gated (stock ps-realtor lets anyone open it)
+		if not RealtorJobs[PlayerData.job.name] then return end
 		if not PlayerData.metadata["isdead"] and not PlayerData.metadata["inlaststand"] and not PlayerData.metadata["ishandcuffed"] and not IsPauseMenuActive() then
 			toggleUI(not UIOpen)
 		end
